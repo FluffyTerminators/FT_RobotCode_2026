@@ -14,6 +14,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Subsystems.Drive;
 import org.firstinspires.ftc.teamcode.Subsystems.FlowerClearer;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Subsystems.NectarFlicker;
 import org.firstinspires.ftc.teamcode.Subsystems.Passthrough;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Subsystems.AutomaticShoot;
@@ -41,12 +42,14 @@ public class TeleopTest extends LinearOpMode {
     public DcMotorEx passthrough;
     public GoBildaPinpointDriver pinpoint;
     public Servo FwServo;
+    //public Servo necKick;
     public Drive s_Drive;
     public Intake s_Intake;
     public Passthrough s_Passthrough;
     public Shooter s_Shooter;
     public AutomaticShoot s_AutoShoot;
     public FlowerClearer s_FwCl;
+    public NectarFlicker s_NecKick;
 
         public void runOpMode() throws InterruptedException {
             bLDrive = hardwareMap.get(DcMotor.class, "BLDrive");
@@ -59,6 +62,7 @@ public class TeleopTest extends LinearOpMode {
             passthrough = hardwareMap.get(DcMotorEx.class, "Passthrough");
             pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "Pinpoint");
             FwServo = hardwareMap.get(Servo.class, "FWServo");
+            //necKick = hardwareMap.get(Servo.class, "NectarFlicker");
 
             s_Drive = new Drive(fLDrive, fRDrive, bLDrive, bRDrive, pinpoint);
             s_Intake = new Intake(intake);
@@ -66,6 +70,7 @@ public class TeleopTest extends LinearOpMode {
             s_Shooter = new Shooter(polShooter, necShooter);
             s_AutoShoot = new AutomaticShoot(pinpoint);
             s_FwCl = new FlowerClearer(FwServo);
+            //s_NecKick = new NectarFlicker(necKick);
 
             TelemetryManager panels = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -121,7 +126,7 @@ public class TeleopTest extends LinearOpMode {
                     s_Drive.isFieldCentricMode(getRuntime());
                 }
 
-                if (gamepad1.y) {
+              /*  if (gamepad1.y) {
                     if (!pLast) {
                         if (gamepad1.left_bumper) {
                             p -= 1;
@@ -134,7 +139,7 @@ public class TeleopTest extends LinearOpMode {
                     pLast = false;
                 }
 
-                /*if (gamepad1.b) {
+                if (gamepad1.b) {
                     if (!iLast) {
                         if (gamepad1.left_bumper) {
                             i -= 0.1;
@@ -158,7 +163,7 @@ public class TeleopTest extends LinearOpMode {
                     }
                 } else {
                     dLast = false;
-                }*/
+                }
                 if (gamepad1.b) {
                     if (!iLast) {
                         Temp_Nec_shoot_speed -= 20;
@@ -189,7 +194,7 @@ public class TeleopTest extends LinearOpMode {
                     }
                 } else {
                     fLast = false;
-                }
+                } */
 
                 telemetry.addData("nectar target speed",Temp_Nec_shoot_speed);
                 telemetry.addData("P;", p);
@@ -286,6 +291,14 @@ public class TeleopTest extends LinearOpMode {
                 } else if (gamepad2.a){
                     s_FwCl.flowerJitter(getRuntime());
                 }
+
+             /*   if (gamepad1.dpad_left) {
+                    s_NecKick.kickerSet();
+                } else if (gamepad1.dpad_right) {
+                    s_NecKick.kick();
+                } */
+
+                //necKick.setPosition(gamepad2.right_stick_y);
 
 
 

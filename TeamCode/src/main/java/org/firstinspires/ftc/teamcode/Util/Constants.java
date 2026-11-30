@@ -15,14 +15,14 @@ public class Constants
     }
     public static final class Shooter {
         public static final double shooter_speed_tolerance = 21;
-        public static final int pollen_shooter_speed = -620;
+        public static final int pollen_shooter_speed = -660;
         public static final int nectar_shooter_speed = 760;
         public static final double min_shoot_feed = 0;
         public static final double max_auto_shoot = 5.0;
     }
 
     public static final class Passthrough {
-        public static final double passthrough_Power = 0.4;
+        public static final double passthrough_Power = 1;
     }
 
 }
