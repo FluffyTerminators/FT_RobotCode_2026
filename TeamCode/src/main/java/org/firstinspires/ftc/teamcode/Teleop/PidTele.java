@@ -1,0 +1,229 @@
+package org.firstinspires.ftc.teamcode.Teleop;
+
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
+import com.qualcomm.robotcore.hardware.Servo;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.teamcode.Subsystems.Drive;
+import org.firstinspires.ftc.teamcode.Subsystems.FlowerClearer;
+import org.firstinspires.ftc.teamcode.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Subsystems.NectarFlicker;
+import org.firstinspires.ftc.teamcode.Subsystems.Passthrough;
+import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.Subsystems.AutomaticShoot;
+import org.firstinspires.ftc.teamcode.Util.Constants;
+
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.Util.PIDTuning;
+
+import com.bylazar.panels.Panels;
+import com.bylazar.configurables.annotations.Configurable;
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
+
+@Configurable
+@TeleOp(name = "PIDTesting")
+public class PidTele extends LinearOpMode {
+    public DcMotor bLDrive;
+    public DcMotor bRDrive;
+    public DcMotor fLDrive;
+    public DcMotor fRDrive;
+    public DcMotorEx intake;
+    public DcMotorEx polShooter;
+    public DcMotorEx necShooter;
+    public DcMotorEx passthrough;
+    public GoBildaPinpointDriver pinpoint;
+    public Servo FwServo;
+    //public Servo necKick;
+    public Drive s_Drive;
+    public Intake s_Intake;
+    public Passthrough s_Passthrough;
+    public Shooter s_Shooter;
+    public AutomaticShoot s_AutoShoot;
+    public FlowerClearer s_FwCl;
+    public NectarFlicker s_NecKick;
+
+    public void runOpMode() throws InterruptedException {
+        bLDrive = hardwareMap.get(DcMotor.class, "BLDrive");
+        bRDrive = hardwareMap.get(DcMotor.class, "BRDrive");
+        fLDrive = hardwareMap.get(DcMotor.class, "FLDrive");
+        fRDrive = hardwareMap.get(DcMotor.class, "FRDrive");
+        intake = hardwareMap.get(DcMotorEx.class, "Intake");
+        polShooter = hardwareMap.get(DcMotorEx.class, "PollenShooter");
+        necShooter = hardwareMap.get(DcMotorEx.class, "NectarShooter");
+        passthrough = hardwareMap.get(DcMotorEx.class, "Passthrough");
+        pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "Pinpoint");
+        FwServo = hardwareMap.get(Servo.class, "FWServo");
+        //necKick = hardwareMap.get(Servo.class, "NectarFlicker");
+
+        s_Drive = new Drive(fLDrive, fRDrive, bLDrive, bRDrive, pinpoint);
+        s_Intake = new Intake(intake);
+        s_Passthrough = new Passthrough(passthrough);
+        s_Shooter = new Shooter(polShooter, necShooter);
+        s_AutoShoot = new AutomaticShoot(pinpoint);
+        s_FwCl = new FlowerClearer(FwServo);
+        //s_NecKick = new NectarFlicker(necKick);
+
+        TelemetryManager panels = PanelsTelemetry.INSTANCE.getTelemetry();
+
+        pinpoint.setOffsets(100, -25, DistanceUnit.MM); //these are tuned for 3110-0002-0001 Product Insight #1
+        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        pinpoint.setHeading(0, AngleUnit.DEGREES);
+        pinpoint.update();
+        passthrough.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        boolean resetLast = false;
+        double heading;
+        boolean pollen = true;
+        double testRev = 0;
+        double p = PIDTuning.NecVelocityKp;
+        boolean pLast = false;
+        double i = PIDTuning.NecVelocityKi;
+        boolean iLast = false;
+        double d = PIDTuning.NecVelocityKd;
+        boolean dLast = false;
+        double f = PIDTuning.NecVelocityKf;
+        boolean fLast = false;
+        boolean shooting = false;
+        double shotLast = 0;
+        int Temp_Nec_shoot_speed = Constants.Shooter.nectar_shooter_speed;
+
+        telemetry.addData("Status;", "Initialised");
+        telemetry.update();
+        waitForStart();
+        while (opModeIsActive()) {
+             /* if (gamepad1.y) {
+                      if (!pLast) {
+                        if (gamepad1.dpad_left) {
+                            p -= 1;
+                        } else {
+                            p += 1;
+                        }
+                        pLast = true;
+                    }
+                } else {
+                    pLast = false;
+                }
+
+                if (gamepad1.b) {
+                    if (!iLast) {
+                        if (gamepad1.dpad_left) {
+                            i -= 0.1;
+                        } else {
+                            i += 0.1;
+                        }
+                        iLast = true;
+                    }
+                } else {
+                    iLast = false;
+                }
+
+                if (gamepad1.a) {
+                    if (!dLast) {
+                        if (gamepad1.dpad_left) {
+                            d -= 0.1;
+                        } else {
+                            d += 0.1;
+                        }
+                        dLast = true;
+                    }
+                } else {
+                    dLast = false;
+                } */
+                if (gamepad1.dpad_up) {
+                    if (!iLast) {
+                        Temp_Nec_shoot_speed -= 20;
+                        iLast = true;
+                    }
+                } else {
+                    iLast = false;
+                }
+
+                if (gamepad1.dpad_down) {
+                    if (!dLast) {
+                        Temp_Nec_shoot_speed += 20;
+                        dLast = true;
+                    }
+                } else {
+                    dLast = false;
+                }
+
+
+               /* if (gamepad1.x) {
+                    if (!fLast) {
+                        if (gamepad1.dpad_left) {
+                            f -= 1;
+                        } else {
+                            f += 1;
+                        }
+                        fLast = true;
+                    }
+                } else {
+                    fLast = false;
+                } */
+            telemetry.addData("nectar target speed",Temp_Nec_shoot_speed);
+            telemetry.addData("P;", p);
+            telemetry.addData("I;", i);
+            telemetry.addData("D;", d);
+            telemetry.addData("F;", f);
+
+            PIDFCoefficients test = new PIDFCoefficients(p, i, d, f);
+
+            necShooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, test);
+
+            if (gamepad1.left_bumper) {
+                //s_Shooter.necterRev(Constants.Shooter.nectar_shooter_speed);
+                s_Shooter.necterRev(Temp_Nec_shoot_speed);
+                pollen = false;
+                //if (s_Shooter.speedCheck(Constants.Shooter.nectar_shooter_speed, false)){
+                if (s_Shooter.speedCheck(Temp_Nec_shoot_speed, false)){
+                    telemetry.addData("NectarShooterReady", "yes");
+                }
+                else{
+                    telemetry.addData("NectarShooterReady", "no");
+                }
+                //if (s_Shooter.speedCheck(Constants.Shooter.nectar_shooter_speed, pollen))/* && !shotLast)*/ {
+                if (s_Shooter.speedCheck(Temp_Nec_shoot_speed, pollen))/* && !shotLast)*/ {
+                    s_Passthrough.runPass();
+
+                    shotLast = getRuntime();
+                } else if (getRuntime() < shotLast + Constants.Shooter.min_shoot_feed) {
+                    s_Passthrough.runPass();
+                } else {
+                    s_Passthrough.stopPass();
+                    shotLast = 0;
+                }
+            } else {
+                s_Shooter.nectarstop();
+            }
+            telemetry.addData("nectRev:", necShooter.getVelocity());
+
+            if (gamepad1.start) {
+                s_Passthrough.runPass();
+            } else if (gamepad1.back) {
+                s_Passthrough.ejectPass();
+            } else if (!shooting) {
+                s_Passthrough.stopPass();
+            }
+
+            if (gamepad1.right_trigger > 0.1) {
+                s_Intake.runIntake();
+            } else if (gamepad2.x) {
+                s_Intake.ejectIntake();
+            } else {
+                s_Intake.stopIntake();
+            }
+
+            telemetry.update();
+        }
+    }
+}

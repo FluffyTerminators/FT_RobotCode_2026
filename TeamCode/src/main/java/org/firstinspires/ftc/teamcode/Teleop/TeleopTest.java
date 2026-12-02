@@ -255,7 +255,7 @@ public class TeleopTest extends LinearOpMode {
                         telemetry.addData("NectarShooterReady", "no");
                     }
                     //if (s_Shooter.speedCheck(Constants.Shooter.nectar_shooter_speed, pollen))/* && !shotLast)*/ {
-                    if (s_Shooter.speedCheck(Temp_Nec_shoot_speed, pollen))/* && !shotLast)*/ {
+                    if (s_Shooter.speedCheck(Constants.Shooter.nectar_shooter_speed, pollen))/* && !shotLast)*/ {
                         s_Passthrough.runPass();
 
                         shotLast = getRuntime();

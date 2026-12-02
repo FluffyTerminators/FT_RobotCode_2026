@@ -185,7 +185,7 @@ public class GardenPark extends LinearOpMode {
         starttime = getRuntime();
         s_Drive.driveControl(0,1,0,0);
 
-        while (getRuntime() < starttime + 1);
+        while (getRuntime() < starttime + 0.2);
         s_Drive.driveControl(0,0,0,0);
 
         starttime = getRuntime();

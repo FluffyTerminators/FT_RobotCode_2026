@@ -29,8 +29,8 @@ public final class PIDTuning {
 
     public static double NecVelocityKp = 55;
     public static double NecVelocityKi = 0;
-    public static double NecVelocityKd = 1;
-    public static double NecVelocityKf = 15.4;
+    public static double NecVelocityKd = 20;
+    public static double NecVelocityKf = 18;
 
     private static final double EPSILON = 1e-6;
 
