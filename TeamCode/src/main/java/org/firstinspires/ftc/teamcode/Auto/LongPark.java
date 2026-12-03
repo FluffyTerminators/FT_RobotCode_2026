@@ -62,7 +62,7 @@ public class LongPark extends LinearOpMode {
         //  while(!(s_Drive.driveToRelativePosition(new Pose2D(DistanceUnit.INCH,10,10,AngleUnit.DEGREES,0)))){}
         waitForStart();
         double starttime = getRuntime();
-        s_Drive.driveControl(1, 0, 0, 0);
+        s_Drive.driveControl(-1, 0, 0, 0);
 
         while (getRuntime() < starttime + 0.4) ;
         s_Drive.driveControl(0, 0, 0, 0);

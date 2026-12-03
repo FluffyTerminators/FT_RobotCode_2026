@@ -22,14 +22,14 @@ public final class PIDTuning {
     //public static double velocityKf = 18.0;  // REV 2018-2019 PIDF Kf = 11.7
     public static double velocityKf = 17.8;  // REV 2018-2019 PIDF Kf = 11.7
 
-    public static double PolVelocityKp = 54;
+    public static double PolVelocityKp = 56;
     public static double PolVelocityKi = 0;
-    public static double PolVelocityKd = 17;
-    public static double PolVelocityKf = 24;
+    public static double PolVelocityKd = 16;
+    public static double PolVelocityKf = 26;
 
-    public static double NecVelocityKp = 55;
+    public static double NecVelocityKp = 60;
     public static double NecVelocityKi = 0;
-    public static double NecVelocityKd = 20;
+    public static double NecVelocityKd = 13;
     public static double NecVelocityKf = 18;
 
     private static final double EPSILON = 1e-6;
