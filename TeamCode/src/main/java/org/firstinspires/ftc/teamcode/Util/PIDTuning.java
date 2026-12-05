@@ -24,12 +24,12 @@ public final class PIDTuning {
 
     public static double PolVelocityKp = 56;
     public static double PolVelocityKi = 0;
-    public static double PolVelocityKd = 16;
+    public static double PolVelocityKd = 17;
     public static double PolVelocityKf = 26;
 
-    public static double NecVelocityKp = 60;
+    public static double NecVelocityKp = 64;
     public static double NecVelocityKi = 0;
-    public static double NecVelocityKd = 13;
+    public static double NecVelocityKd = 14;
     public static double NecVelocityKf = 18;
 
     private static final double EPSILON = 1e-6;

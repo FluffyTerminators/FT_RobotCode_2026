@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Auto;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -12,6 +13,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.teamcode.Subsystems.AutomaticShoot;
 import org.firstinspires.ftc.teamcode.Subsystems.Drive;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.Subsystems.Passthrough;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
 import org.firstinspires.ftc.teamcode.Util.Constants;
@@ -27,11 +29,13 @@ public class WaitPark extends LinearOpMode {
     public DcMotorEx necShooter;
     public DcMotorEx passthrough;
     public GoBildaPinpointDriver pinpoint;
+    public Limelight3A fluffylime;
     public Drive s_Drive;
     public Intake s_Intake;
     public Passthrough s_Passthrough;
     public Shooter s_Shooter;
     public AutomaticShoot s_AutoShoot;
+    public Limelight s_fluffylime;
 
     public void runOpMode() throws InterruptedException {
         bLDrive = hardwareMap.get(DcMotor.class, "BLDrive");
@@ -43,12 +47,14 @@ public class WaitPark extends LinearOpMode {
         necShooter = hardwareMap.get(DcMotorEx.class, "NectarShooter");
         passthrough = hardwareMap.get(DcMotorEx.class, "Passthrough");
         pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "Pinpoint");
+        fluffylime = hardwareMap.get(Limelight3A.class,"lime");
 
         s_Drive = new Drive(fLDrive, fRDrive, bLDrive, bRDrive, pinpoint);
         s_Intake = new Intake(intake);
         s_Passthrough = new Passthrough(passthrough);
         s_Shooter = new Shooter(polShooter, necShooter);
         s_AutoShoot = new AutomaticShoot(pinpoint);
+        s_fluffylime = new Limelight(fluffylime,0);
 
         s_Drive.autoFieldCentric();
 
@@ -64,7 +70,7 @@ public class WaitPark extends LinearOpMode {
         double starttime = getRuntime();
         s_Drive.driveControl(0, 0, 0, 0);
 
-        while (getRuntime() < starttime + 20) ;
+        while ((getRuntime() < starttime + 7) || s_fluffylime.tagCheck(false) );
         s_Drive.driveControl(0, 0, 0, 0);
 
         starttime = getRuntime();
@@ -93,7 +99,7 @@ public class WaitPark extends LinearOpMode {
         starttime = getRuntime();
         s_Drive.driveControl(-1, 0, 0, 0);
 
-        while (getRuntime() < starttime + 0.4) ;
+        while (getRuntime() < starttime + 0.1) ;
         s_Drive.driveControl(0, 0, 0, 0);
 
         starttime = getRuntime();

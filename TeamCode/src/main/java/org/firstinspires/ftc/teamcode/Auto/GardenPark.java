@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Auto;
+/*package org.firstinspires.ftc.teamcode.Auto;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
@@ -65,12 +66,6 @@ public class GardenPark extends LinearOpMode {
         pinpoint.update();
         double heading = pinpoint.getHeading(AngleUnit.DEGREES);
 
-        if (s_fluffylime.goodTags()){
-            telemetry.addData("TagsVisible", "yes");
-        }
-        else{
-            telemetry.addData("TagsVisible", "no");
-        }
 
         //  while(!(s_Drive.driveToRelativePosition(new Pose2D(DistanceUnit.INCH,10,10,AngleUnit.DEGREES,0)))){}
 
@@ -78,7 +73,7 @@ public class GardenPark extends LinearOpMode {
         double starttime = getRuntime();
         s_Drive.driveControl(-1, 0, 0, 0);
 
-        while (getRuntime() < starttime + 0.1);
+        while (getRuntime() < starttime + 0.1 && opModeIsActive());
         s_Drive.driveControl(0,0,0,0);
 
         // shoot
@@ -209,8 +204,13 @@ public class GardenPark extends LinearOpMode {
 
         starttime = getRuntime();
 
-        while (!s_fluffylime.goodTags() && (getRuntime() < starttime + 3));
+        while (!s_fluffylime.goodTags() && (getRuntime() < starttime + 3)) {
+            telemetry.addData("Status", "Waiting for Tags...");
+            telemetry.update();
+        }
         if (s_fluffylime.goodTags()) {
+            telemetry.addData("Status","Firing...");
+            telemetry.update();
             // shoot
             starttime = getRuntime();
             s_Shooter.pollenRev(Constants.Shooter.pollen_shooter_speed);
@@ -235,6 +235,8 @@ public class GardenPark extends LinearOpMode {
 
         while (getRuntime()< starttime + 0.5);
         s_Drive.driveControl(0,0,0,0);
+        telemetry.addData("Status","Done.");
+        telemetry.update();
     }
-}
+}*/
 

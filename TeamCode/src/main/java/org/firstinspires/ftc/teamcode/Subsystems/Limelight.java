@@ -37,14 +37,19 @@ public class Limelight {
      * Returns the latest information from the limelight
      */
     public LLResult returnLatest() {
-        latest = fluffyLime.getLatestResult();
+        update();
         return latest;
+    }
+
+    public void update() {
+        latest = fluffyLime.getLatestResult();
     }
 
     /**
      * Returns the current pipleine index for the limelight
      */
     public int getIndex() {
+        update();
         return latest.getPipelineIndex();
     }
 
@@ -54,10 +59,10 @@ public class Limelight {
      * @return true if limelight has tags, false if it does not
      */
     public boolean goodTags() {
+        update();
+        goodTags = false;
         if (latest != null && latest.isValid()) {
             goodTags = true;
-        } else {
-            goodTags = false;
         }
 
         return goodTags;
@@ -98,17 +103,9 @@ public class Limelight {
     public boolean tagCheck(boolean isBlueAlliance) {
 
         boolean validTags = false;
+        update();
 
         if (latest != null && latest.isValid()) {
-            Pose3D botpose = latest.getBotpose();
-            if (botpose != null) {
-                double x = botpose.getPosition().x;
-                double y = botpose.getPosition().y;
-            }
-        }
-
-        if (latest != null && latest.isValid()) {
-            Pose3D botPose_mt2 = latest.getBotpose_MT2();
 
             List<FiducialResult> fiducials = latest.getFiducialResults();
             for (FiducialResult fiducial : fiducials) {
@@ -116,14 +113,10 @@ public class Limelight {
                 if (isBlueAlliance) {
                     if (Arrays.asList(blueTags).contains(id)) {
                         validTags = true;
-                    } else {
-                        validTags = false;
                     }
                 } else if (!isBlueAlliance) {
                     if (Arrays.asList(redTags).contains(id)) {
                         validTags = true;
-                    } else {
-                        validTags = false;
                     }
                 }
             }

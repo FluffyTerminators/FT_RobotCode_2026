@@ -63,9 +63,9 @@ public class HivePark extends LinearOpMode {
 
         waitForStart();
         double starttime = getRuntime();
-        s_Drive.driveControl(-1, 0, 0, 0);
+        s_Drive.driveControl(0, 0, 0, 0);
 
-        while (getRuntime() < starttime + 0.1);
+        while (getRuntime() < starttime + 0);
         s_Drive.driveControl(0,0,0,0);
 
         // shoot
@@ -91,16 +91,35 @@ public class HivePark extends LinearOpMode {
             }
         }
         starttime = getRuntime();
+        s_Drive.driveControl(0,0 ,0,0);
+
+        while (getRuntime() < starttime + 1);
+        s_Drive.driveControl(0,0,0,0);
+
+        starttime = getRuntime();
+        s_Drive.driveControl(-1,0 ,0,0);
+
+        while (getRuntime() < starttime + 0.2);
+        s_Drive.driveControl(0,0,0,0);
+
+
+        starttime = getRuntime();
         s_Drive.driveControl(0,1 ,0,0);
+
+        while (getRuntime() < starttime + 0.7);
+        s_Drive.driveControl(0,0,0,0);
+
+        starttime = getRuntime();
+        s_Drive.driveControl(-1,0,0,0);
 
         while (getRuntime() < starttime + 0.8);
         s_Drive.driveControl(0,0,0,0);
 
         starttime = getRuntime();
-        s_Drive.driveControl(-1,0.1 ,0,0);
+        s_Drive.driveControl(0,1,0,0);
 
-        while (getRuntime() < starttime + 0.8);
+        while (getRuntime() < starttime + 0.25);
         s_Drive.driveControl(0,0,0,0);
 
     }
-}   //
+}

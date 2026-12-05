@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.Teleop;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -14,6 +15,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Subsystems.Drive;
 import org.firstinspires.ftc.teamcode.Subsystems.FlowerClearer;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
+import org.firstinspires.ftc.teamcode.Subsystems.Limelight;
 import org.firstinspires.ftc.teamcode.Subsystems.NectarFlicker;
 import org.firstinspires.ftc.teamcode.Subsystems.Passthrough;
 import org.firstinspires.ftc.teamcode.Subsystems.Shooter;
@@ -41,6 +43,7 @@ public class TeleopTest extends LinearOpMode {
     public DcMotorEx necShooter;
     public DcMotorEx passthrough;
     public GoBildaPinpointDriver pinpoint;
+    public Limelight3A fluffylime;
     public Servo FwServo;
     //public Servo necKick;
     public Drive s_Drive;
@@ -50,6 +53,7 @@ public class TeleopTest extends LinearOpMode {
     public AutomaticShoot s_AutoShoot;
     public FlowerClearer s_FwCl;
     public NectarFlicker s_NecKick;
+    public Limelight s_fluffylime;
 
         public void runOpMode() throws InterruptedException {
             bLDrive = hardwareMap.get(DcMotor.class, "BLDrive");
@@ -62,6 +66,8 @@ public class TeleopTest extends LinearOpMode {
             passthrough = hardwareMap.get(DcMotorEx.class, "Passthrough");
             pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "Pinpoint");
             FwServo = hardwareMap.get(Servo.class, "FWServo");
+            fluffylime = hardwareMap.get(Limelight3A.class, "lime");
+
             //necKick = hardwareMap.get(Servo.class, "NectarFlicker");
 
             s_Drive = new Drive(fLDrive, fRDrive, bLDrive, bRDrive, pinpoint);
@@ -71,6 +77,8 @@ public class TeleopTest extends LinearOpMode {
             s_AutoShoot = new AutomaticShoot(pinpoint);
             s_FwCl = new FlowerClearer(FwServo);
             //s_NecKick = new NectarFlicker(necKick);
+            s_fluffylime = new Limelight(fluffylime, 0);
+
 
             TelemetryManager panels = PanelsTelemetry.INSTANCE.getTelemetry();
 
@@ -103,7 +111,13 @@ public class TeleopTest extends LinearOpMode {
 
             while (opModeIsActive()) {
                 telemetry.addData("Status;", "Running");
-                telemetry.update();
+                if (s_fluffylime.tagCheck(false)){
+                    telemetry.addData("TagsVisible", "yes");
+                }
+                else{
+                    telemetry.addData("TagsVisible", "no");
+                }
+
 
                 if (gamepad1.left_bumper) {
                     if (!resetLast) {
@@ -126,7 +140,7 @@ public class TeleopTest extends LinearOpMode {
                     s_Drive.isFieldCentricMode(getRuntime());
                 }
 
-              /*  if (gamepad1.y) {
+                if (gamepad1.y) {
                     if (!pLast) {
                         if (gamepad1.left_bumper) {
                             p -= 1;
@@ -194,7 +208,7 @@ public class TeleopTest extends LinearOpMode {
                     }
                 } else {
                     fLast = false;
-                } */
+                }
 
                 telemetry.addData("nectar target speed",Temp_Nec_shoot_speed);
                 telemetry.addData("P;", p);
@@ -286,11 +300,11 @@ public class TeleopTest extends LinearOpMode {
                     s_Intake.stopIntake();
                 }
 
-                if (gamepad2.y){
+               /* if (gamepad2.y){
                     s_FwCl.FlowerUp();
                 } else if (gamepad2.a){
                     s_FwCl.flowerJitter(getRuntime());
-                }
+                }*/
 
              /*   if (gamepad1.dpad_left) {
                     s_NecKick.kickerSet();
@@ -308,6 +322,8 @@ public class TeleopTest extends LinearOpMode {
                 // Panels Graph widget only parses "name: number" on a single line.
                 panels.addData("Shooter Speed", s_Shooter.getShooterSpeed());
                 panels.update();
+
+                telemetry.update();
             }
         }
     }

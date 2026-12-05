@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.Auto;
 
-import static com.pedropathing.api.Paths.*;
+/*import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -65,4 +65,4 @@ public class TestA extends LinearOpMode {
     public Path leaveWall() {
         return Paths.line(hiveStart, leaveWall).constant(leaveWall);
     }
-}
+}*/
