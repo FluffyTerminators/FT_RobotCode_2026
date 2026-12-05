@@ -140,7 +140,7 @@ public class TeleopTest extends LinearOpMode {
                     s_Drive.isFieldCentricMode(getRuntime());
                 }
 
-                if (gamepad1.y) {
+                /*if (gamepad1.y) {
                     if (!pLast) {
                         if (gamepad1.left_bumper) {
                             p -= 1;
@@ -208,7 +208,7 @@ public class TeleopTest extends LinearOpMode {
                     }
                 } else {
                     fLast = false;
-                }
+                }*/
 
                 telemetry.addData("nectar target speed",Temp_Nec_shoot_speed);
                 telemetry.addData("P;", p);
@@ -300,11 +300,11 @@ public class TeleopTest extends LinearOpMode {
                     s_Intake.stopIntake();
                 }
 
-               /* if (gamepad2.y){
+               if (gamepad2.y){
                     s_FwCl.FlowerUp();
                 } else if (gamepad2.a){
                     s_FwCl.flowerJitter(getRuntime());
-                }*/
+                }
 
              /*   if (gamepad1.dpad_left) {
                     s_NecKick.kickerSet();
